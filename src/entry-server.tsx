@@ -1,6 +1,6 @@
 // @refresh reload
-import { createHandler, StartServer } from '@solidjs/start/server';
-import { _light } from '~/themes';
+import { createHandler, StartServer } from "@solidjs/start/server";
+import { _light } from "~/themes";
 
 export default createHandler(() => (
   <StartServer
@@ -9,7 +9,12 @@ export default createHandler(() => (
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
-         
+          <meta
+            name="description"
+            content="CS 209 catalog application for browsing cars, food, news, and movies from the course Supabase API."
+          />
+          <title>CS 209 Catalog</title>
+
           <link
             href="https://cdn.jsdelivr.net/npm/daisyui@5"
             rel="stylesheet"
@@ -35,10 +40,7 @@ export default createHandler(() => (
           {assets}
         </head>
 
-        {/*
-          The below body class using gradient is a work around for when using both of daisyui's "from-primary" "to-secondary" at the same time to work properly on refresh when using daisyui v5 CDN (properties-extended.css).
-        */}
-        <body class="bg-gradient-to-b from-white to-white">
+        <body class="bg-base-100 text-base-content">
           <div id="app">{children}</div>
           {scripts}
         </body>

@@ -1,2 +1,1 @@
-export let _light="winter";
-export let _dark="night";
+export const _light = "winter";
