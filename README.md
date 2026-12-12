@@ -199,12 +199,24 @@ input defaults to 2000 and accepts 1888–2100.
 
 ## StackBlitz
 
-This project follows the provided StackBlitz-compatible starter pattern:
+The project includes `.stackblitzrc`, which runs the production path on project
+startup:
 
-1. Import the repository into StackBlitz (or open it as a StackBlitz project).
-2. Let StackBlitz install dependencies.
-3. Run `npm run dev`; open the preview URL.
-4. Build with `npm run build` if needed.
+```text
+npm run stackblitz   # npm run build && vinxi start
+```
+
+This avoids Vinxi's development-only random HMR port, which StackBlitz can mistake
+for the application port. The built server listens on `PORT` when StackBlitz
+provides one, otherwise on port 3000.
+
+1. Import the repository into StackBlitz (or reload an already-open project).
+2. Let StackBlitz install dependencies and finish the build.
+3. Open the preview at the port printed in the terminal (usually 3000).
+4. If an old preview still points at a random five-digit port, switch it to 3000.
+
+For development in StackBlitz, `npm run dev` also works, but the preview must be
+opened on the app port printed in the terminal, not on Vinxi's HMR port.
 
 Tailwind CSS and DaisyUI are loaded from CDNs in `src/entry-server.tsx`, exactly as
 in the starter, so there is no separate Tailwind build step for StackBlitz.

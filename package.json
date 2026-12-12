@@ -5,6 +5,7 @@
     "dev": "vinxi dev",
     "build": "vinxi build",
     "start": "vinxi start",
+    "stackblitz": "npm run build && vinxi start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
